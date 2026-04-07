@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Online Event Registration System</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: 'Segoe UI', sans-serif;
+      transition: 0.4s;
+    }
+
+    /* 🌙 DARK MODE */
+    body.dark {
+      background: #0f172a;
+      color: white;
+    }
+
+    .dark .category-card {
+      background: #1e293b;
+      color: white;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #0d1b2a;
+    }
+
+    /* CATEGORY */
+    .category-card {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px);
+      background: #e9f2ff;
+    }
+
+    .category-card img {
+      width: 50px;
+      margin-right: 15px;
+    }
+
+    /* 🔥 LOADER */
+    .loader {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #ccc;
+      border-top: 5px solid #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* 🔥 WELCOME */
+    .welcome-screen {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9998;
+      transition: 0.6s;
+    }
+
+    .welcome-box {
+      text-align: center;
+      color: white;
+    }
+
+    /* PAGE FADE */
+    .fade-page {
+      animation: fadePage 0.6s ease;
+    }
+
+    @keyframes fadePage {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- 🔥 LOADER -->
+<div id="loader" class="loader">
+  <div class="spinner"></div>
+</div>
+
+<!-- 🔥 WELCOME -->
+<div id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-box">
+    <h1>🎉 Online Event Registration System</h1>
+    <p>Explore • Discover • Register</p>
+    <button class="btn btn-warning" onclick="startApp()">Get Started 🚀</button>
+  </div>
+</div>
+
+<!-- 🔥 MAIN APP -->
+<div id="mainApp" style="display:none;" class="fade-page">
+
+<nav class="navbar navbar-dark px-3">
+  <span class="navbar-brand text-white">🎉 Event App</span>
+
+  <div>
+    <button class="btn btn-light btn-sm me-2" onclick="toggleDark()">🌙</button>
+    <a href="admin.html" onclick="goInternal()" class="btn btn-warning btn-sm">Admin</a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+<h4 class="mb-3">Select Event Category</h4>
+
+<div onclick="go('Technical')" class="category-card">
+  <img src="https://cdn-icons-png.flaticon.com/512/2721/2721293.png">
+  <div>
+    <h5>Technical Events</h5>
+    <small>Hackathon, Coding, Debugging</small>
+  </div>
+</div>
+
+<div onclick="go('Cultural')" class="category-card">
+  <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png">
+  <div>
+    <h5>Cultural Events</h5>
+    <small>Dance, Singing, Drama</small>
+  </div>
+</div>
+
+<div onclick="go('Sports')" class="category-card">
+  <img src="https://cdn-icons-png.flaticon.com/512/857/857418.png">
+  <div>
+    <h5>Sports Events</h5>
+    <small>Cricket, Football, Chess</small>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* 🔥 LOAD LOGIC */
+window.onload = function(){
+
+  // Hide loader
+  setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+  }, 500);
+
+  const from = localStorage.getItem("fromPage");
+
+  if(from === "internal"){
+    // Skip welcome
+    document.getElementById("welcomeScreen").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+
+    localStorage.removeItem("fromPage");
+  }
+};
+
+/* 🚀 START BUTTON */
+function startApp(){
+  document.getElementById("welcomeScreen").style.display = "none";
+  document.getElementById("mainApp").style.display = "block";
+}
+
+/* 🌙 DARK MODE */
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+/* 📦 NAVIGATION */
+function go(cat){
+  localStorage.setItem("category", cat);
+
+  document.body.style.opacity = "0";
+
+  setTimeout(()=>{
+    window.location.href = "events.html";
+  }, 300);
+}
+
+/* 🔁 INTERNAL NAV FLAG */
+function goInternal(){
+  localStorage.setItem("fromPage", "internal");
+}
+
+</script>
+
+</body>
+</html>
